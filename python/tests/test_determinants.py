@@ -103,10 +103,12 @@ def test_fk_vanishes_on_non_invertibles():
 def test_circulant_spectrum_is_f_at_roots_of_unity():
     coeffs = [3, -2, 1]
     n = 7
-    eig = np.sort_complex(np.linalg.eigvals(circulant(coeffs, n)))
+    eig = np.linalg.eigvals(circulant(coeffs, n))
     z = np.exp(2j * np.pi * np.arange(n) / n)
-    expected = np.sort_complex(np.polynomial.polynomial.polyval(z, coeffs))
-    assert np.allclose(eig, expected)
+    expected = np.polynomial.polynomial.polyval(z, coeffs)
+    # compare as multisets: every expected eigenvalue is matched by a computed one
+    distances = np.abs(eig[:, None] - expected[None, :])
+    assert np.all(distances.min(axis=0) < 1e-10) and np.all(distances.min(axis=1) < 1e-10)
 
 
 @pytest.mark.parametrize(

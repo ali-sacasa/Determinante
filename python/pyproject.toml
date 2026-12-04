@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "determinants"
+version = "1.0.0"
+description = "Determinants from the Levi-Civita symbol to the Fuglede–Kadison determinant"
+authors = [{ name = "Sebastián Alí Sacasa Céspedes", email = "sebastian.sacasa@ucr.ac.cr" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+license = { text = "Apache-2.0" }
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib"]
+
+[tool.setuptools.packages.find]
+include = ["determinants*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
